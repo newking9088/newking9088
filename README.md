@@ -12,9 +12,9 @@ Before Northrop Grumman I led a 15-person AI team at PwC that delivered for
 four S&P 500 financial institutions. I hold a PhD in physics from Florida State
 University. U.S. citizen.
 
-[LinkedIn](https://www.linkedin.com/in/nawarajpaudel) ·
-[Email](mailto:newking9088@gmail.com) ·
-[Publications](#research)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-nawarajpaudel-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nawarajpaudel)
+[![Email](https://img.shields.io/badge/Email-newking9088%40gmail.com-555?style=flat&logo=gmail&logoColor=white)](mailto:newking9088@gmail.com)
+[![Publications](https://img.shields.io/badge/Publications-Physical_Review_Materials-2f6f9f?style=flat)](https://doi.org/10.1103/PhysRevMaterials.8.084801)
 
 ## Positions I hold as an architect
 
