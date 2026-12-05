@@ -1,69 +1,85 @@
-# 👋 Hi, I'm Nawaraj Paudel, PhD
+# Nawaraj Paudel, PhD
 
-**AI Software and Systems Architect | Autonomy and Agentic AI Platforms | AI/ML Technical Leader**
+### AI Software & Systems Architect · Agentic AI Platforms · AI/ML Technical Leader
 
-I architect agentic AI systems from concept to production: LLM tool-calling, Model Context Protocol (MCP), multi-agent orchestration and the data foundations they depend on. I'm a Sr. Principal AI/ML Engineer at Northrop Grumman, with 9+ years across defense, financial services and scientific research, and a PhD in Physics from Florida State University. U.S. Citizen.
+I design AI systems that hold up in production: LLM tool-calling and Model Context Protocol (MCP) agents, multi-agent orchestration, and the governed data foundations they depend on. Today I'm a **Sr. Principal AI/ML Engineer at Northrop Grumman**, taking AI decision-support platforms from prototype to production for thousands of users. Before that I led a 15-person AI team at **PwC** serving four S&P 500 financial institutions. PhD in Physics, Florida State University. U.S. Citizen.
 
-## 🧭 What I Work On
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-nawarajpaudel-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nawarajpaudel)
+[![Email](https://img.shields.io/badge/Email-newking9088%40gmail.com-555?style=flat&logo=gmail&logoColor=white)](mailto:newking9088@gmail.com)
+[![Publications](https://img.shields.io/badge/Publications-Physical_Review_Materials-2f6f9f?style=flat)](https://doi.org/10.1103/PhysRevMaterials.8.084801)
 
-- **Agentic AI platforms:** LLM tool-calling, MCP servers, multi-agent workflows (LangGraph, LangChain, OpenAI SDK), human-in-the-loop checkpoints
-- **AI architecture and standards:** technical specifications, architecture reviews, ISO/IEC 15288 systems engineering, reusable delivery templates
-- **Enterprise deployment:** OpenShift, Kubernetes, Helm, ArgoCD, GitOps, AWS and Azure; open-weight and closed models evaluated side by side
-- **Data readiness and governance:** making messy enterprise data dependable enough for AI decisions
-- **Technical leadership:** leading teams, mentoring engineers, advising executives on adopting AI responsibly
+---
 
-## 🚀 Featured Projects
+## 🧭 How I build AI systems
 
-### 🦷 Dental Insurance Verification Agent
-- Led a five-person team building an autonomous dental insurance-verification agent combining Gemini language models and speech processing
-- Cut verification time by 10 minutes per transaction
-- [Blog Post](https://nycdatascience.com/blog/student-works/the-smart-solution-to-health-insurance-verification-ai-powered-intelligence/)
+```mermaid
+flowchart LR
+    A[Messy enterprise data] --> B[Governed, validated data products]
+    B --> C[Agents and tools<br/>LLM tool-calling · MCP]
+    C --> D[Evaluation before rollout<br/>open-weight vs. closed models]
+    D --> E[Human-in-the-loop checkpoints]
+    E --> F[GitOps delivery<br/>Kubernetes · OpenShift]
+    F -->|feedback and monitoring| B
+```
 
-### 💰 Banking Marketing Strategy Optimization
-- Increased term deposit subscription rates by 66% and reduced campaign costs by over 50% using ML models
-- Achieved a 77% recall rate and an F1 score of 0.662
-- [Blog Post](https://nycdatascience.com/blog/student-works/machine-learning/data-driven-strategies-to-boost-bank-term-deposits-and-customer-loyalty/)
+- **Data first.** Most AI failures are data failures. I make data dependable before building on it.
+- **Measure before shipping.** Models are compared side by side on the task, not chosen by reputation.
+- **People stay in control.** Agents propose; reviewers approve where decisions carry risk.
+- **Standards that scale.** Reusable delivery templates and architecture reviews let many teams ship the same way.
 
-### 📈 SmartFinance AI: NASDAQ-100 Analytics Platform
-- Analyzed NASDAQ-100 companies across 31 financial metrics to improve return on investment by 12%
-- Built an interactive, cloud-hosted LLM application for exploring the data
-- [Blog Post](https://nycdatascience.com/blog/streamlit/optimizing-roi-for-nasdaq-100-companies/)
+---
 
-### 🏠 Real Estate Valuation and Recommendation Pipeline
-- Designed an end-to-end ML pipeline for property valuation and recommendations
-- Added a BERT/RoBERTa sentiment approach that improved recommendation accuracy by 17% over rating-based models
-- [Blog Post](https://nycdatascience.com/blog/student-works/end-to-end-machine-learning-pipeline-for-real-estate-valuation-recommendation-engine/)
+## 🚀 Featured work
 
-### 🔋 Battery Intelligence and Analysis Automation
-- Built a retrieval-augmented (RAG) knowledge assistant over failures, findings and fixes scattered across spreadsheets, Confluence and Jira
-- Automated battery analysis with Python, AWS Redshift, QuickSight and Grafana, reducing weekly analysis time from 40 hours to 2
-- [GitHub Repo](https://github.com/newking9088/Ad-hoc-Data-Analysis-Automation)
+### 🦷 [Dental Insurance Verification AI Agent](https://github.com/newking9088/dental_office_ai_agent)
+**Problem:** Front-desk staff spend minutes per call verifying insurance eligibility, and eligibility errors drive claim denials.
+**Built:** An autonomous voice agent that holds the verification call, transcribes it and extracts the benefits data, combining Gemini language models with speech-to-text and text-to-speech. Led a five-person team.
+**Result:** Cut verification time by 10 minutes per transaction. · [Write-up](https://nycdatascience.com/blog/student-works/the-smart-solution-to-health-insurance-verification-ai-powered-intelligence/)
 
-### 🧲 Superconducting Materials Research
-- First author: "Influence of Nb alloying on Nb recrystallization and the upper critical field of Nb₃Sn," Physical Review Materials 8, 084801 (2024). [Paper](https://doi.org/10.1103/PhysRevMaterials.8.084801)
-- Co-author: "Ta, Ti and Hf effects on Nb₃Sn high-field performance," Superconductor Science and Technology 32, 124003 (2019). [arXiv](https://arxiv.org/abs/1908.07548)
-- Led a deep-learning computer-vision initiative on electron microscope images, funded by the U.S. Department of Energy (grant DE-SC0012083)
+### 🏗️ [Retail Analytics Medallion Pipeline on Databricks](https://github.com/newking9088/retail-medallion-pipeline-databricks)
+**Problem:** Analysts need trusted, query-ready tables from raw transactional data.
+**Built:** A Bronze → Silver → Gold pipeline with Delta Lake, Unity Catalog and streaming tables, 17 data-quality expectations and change-data capture.
 
-## 💻 Technical Skills
+```mermaid
+flowchart LR
+    S[(8 source tables)] --> B[Bronze<br/>append-only streaming<br/>audit columns]
+    B --> SV[Silver<br/>17 data-quality rules<br/>SCD Type 1 CDC]
+    SV --> G[Gold<br/>revenue · customer · product marts]
+```
 
-**Agentic and Generative AI:** LLMs | LLM Tool-Calling | MCP | Multi-Agent Orchestration | LangGraph | LangChain | OpenAI SDK | LiteLLM | RAG | Azure OpenAI | Ollama | Gemini
+**Result:** Processes 43+ million records as one orchestrated, multi-task job.
 
-**Software Engineering:** Python | TypeScript | React | FastAPI | REST APIs | GraphQL | SQL | Git
+### 🧠 [LLM Fine-Tuning, RAG and Evaluation Framework](https://github.com/newking9088/gpt_llama_rag_fine_tuning_classification)
+Fine-tuning Llama-3 8B, BERT and FLAN-T5, knowledge distillation, a RAG chatbot over a vector database, and evaluation methods for generative output. The groundwork for choosing models on evidence.
 
-**Cloud and Platforms:** AWS | Azure | Docker | Kubernetes | OpenShift | Helm | ArgoCD | GitHub Actions | Terraform
+### 🔋 [Battery Intelligence and Analysis Automation](https://github.com/newking9088/Battery-Intelligence-and-Automation)
+Automated battery-test analysis on AWS (Redshift, QuickSight, Grafana), cutting weekly analysis from 40 hours to 2 and saving $85K a year; early-failure detection within the first 100 cycles reduced testing costs by $500K a year. Shared in redacted form.
 
-**Data:** Databricks | PySpark | PostgreSQL | Redis | Snowflake | AWS Redshift | Relational and Graph Databases
+### 🏠 [Real Estate Valuation and Recommendation Pipeline](https://github.com/newking9088/real_estate_cost_estimation_and_property_recommendation) · 🛍️ [Sentiment-Enhanced Product Recommendations](https://github.com/newking9088/product_recommendation_nlp_roberta_vader)
+End-to-end ML pipelines: an ensemble property-valuation model with a nearest-neighbor recommender, and a RoBERTa vs. VADER sentiment comparison that improved recommendation accuracy by 17% over rating-based ranking.
 
-**Machine Learning:** PyTorch | TensorFlow | scikit-learn | AutoGluon | MLflow | MLOps | NLP | BERT/RoBERTa | Computer Vision | Time-Series Analysis
+---
 
-## 🎓 Education
+## 🧰 Toolbox
 
-**PhD, Physics** | Florida State University
+| Area | Tools |
+|---|---|
+| **Agentic & generative AI** | LLM tool-calling, MCP, multi-agent orchestration, LangGraph, LangChain, OpenAI SDK, LiteLLM, RAG, Azure OpenAI, Ollama, Gemini |
+| **Platforms & delivery** | Kubernetes, OpenShift, Helm, ArgoCD, GitOps, GitHub Actions, Terraform, Docker, AWS, Azure |
+| **Software** | Python, TypeScript, React, FastAPI, REST, GraphQL, SQL |
+| **Data** | Databricks, PySpark, Delta Lake, Unity Catalog, PostgreSQL, pgvector, Redis, Snowflake, Redshift |
+| **Machine learning** | PyTorch, TensorFlow, scikit-learn, AutoGluon, MLflow, MLOps, NLP, computer vision, time series |
 
-**MS, Physics and Data Science** | Florida State University
+---
 
-## 🤝 Let's Connect
+## 🔬 Research
 
-📧 Email: newking9088@gmail.com
+- **First author:** "Influence of Nb alloying on Nb recrystallization and the upper critical field of Nb₃Sn," *Physical Review Materials* 8, 084801 (2024). [Paper](https://doi.org/10.1103/PhysRevMaterials.8.084801)
+- **Co-author:** "Ta, Ti and Hf effects on Nb₃Sn high-field performance," *Superconductor Science and Technology* 32, 124003 (2019). [arXiv](https://arxiv.org/abs/1908.07548)
+- Led a deep-learning computer-vision initiative on electron microscope images at the National High Magnetic Field Laboratory, funded by the U.S. Department of Energy.
 
-💼 LinkedIn: https://www.linkedin.com/in/nawarajpaudel
+---
+
+## 🤝 Let's talk
+
+Happy to talk about **AI architecture, agentic systems and data foundations**. Reach me on [LinkedIn](https://www.linkedin.com/in/nawarajpaudel) or [email](mailto:newking9088@gmail.com).
