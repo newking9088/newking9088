@@ -138,15 +138,19 @@ or the [flagship design](https://newking9088.github.io/work/governed-decision-sy
 ## Selected work
 
 #### [Agentic risk and control assessment platform](https://github.com/newking9088/risk_control_assessment_agentic_solution) · [infrastructure](https://github.com/newking9088/risk_control_assessment_agentic_solution_iac)
-A reference implementation of the assessments I delivered for financial
-institutions: a guided seven-step workflow from risk identification through
+A fraud risk and control assessment platform for any industry; sample packs
+ship for banking, e-commerce and insurance. A guided seven-step workflow takes
+a business-process document through a questionnaire, risk identification,
 inherent rating, control evaluation and residual rating to an exported
-register, with streamed LLM assistance, semantic matching of risks to a
-controls library (pgvector) and role-based access. Its companion repository
-provisions the Azure platform with Terraform across four environments, with
-OIDC-federated plan and apply pipelines. Built on sample data.
+register. The design stance: the LLM classifies and explains, deterministic
+matrices produce every rating, a flag sends model-versus-evidence conflicts
+to a person, and tenant isolation is enforced in Postgres row-level security.
+The repository documents the architecture, the AI design with its known
+limitations, and the decision records. Its companion repository provisions
+the Azure platform with Terraform across four environments, with
+OIDC-federated plan and apply pipelines. Built on synthetic data.
 
-**React · FastAPI · PostgreSQL + pgvector · Terraform on Azure**
+**React · FastAPI · PostgreSQL with RLS · Terraform on Azure**
 
 <table>
 <tr>
