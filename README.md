@@ -42,7 +42,7 @@ I architect agentic AI systems from concept to production: LLM tool-calling, Mod
 ### 🧲 Superconducting Materials Research
 - First author: "Influence of Nb alloying on Nb recrystallization and the upper critical field of Nb₃Sn," Physical Review Materials 8, 084801 (2024). [Paper](https://doi.org/10.1103/PhysRevMaterials.8.084801)
 - Co-author: "Ta, Ti and Hf effects on Nb₃Sn high-field performance," Superconductor Science and Technology 32, 124003 (2019). [arXiv](https://arxiv.org/abs/1908.07548)
-- Secured a $200K Department of Energy grant for a deep-learning computer-vision initiative on electron microscope images
+- Led a deep-learning computer-vision initiative on electron microscope images, funded by the U.S. Department of Energy (grant DE-SC0012083)
 
 ## 💻 Technical Skills
 
