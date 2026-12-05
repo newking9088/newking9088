@@ -80,6 +80,7 @@ supporting evidence sits in other systems, and every answer has to trace back
 to that evidence.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "-apple-system, Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "14px", "primaryColor": "#ffffff", "primaryBorderColor": "#0969da", "primaryTextColor": "#1f2328", "lineColor": "#8c959f", "clusterBkg": "#f6f8fa", "clusterBorder": "#d0d7de", "edgeLabelBackground": "#ffffff"}}}%%
 flowchart LR
     subgraph Sources
         REC[System of record]
@@ -162,8 +163,8 @@ transcribes it and extracts the benefits.
 <td width="50%" valign="top">
 
 #### [LLM fine-tuning, retrieval and evaluation](https://github.com/newking9088/gpt_llama_rag_fine_tuning_classification)
-Fine-tuning Llama-3 8B, BERT and FLAN-T5, knowledge distillation, retrieval
-over a vector store, and evaluation of generated output.
+Fine-tuning, knowledge distillation, retrieval over a vector store, and
+evaluation of generated output.
 
 **Llama-3 8B · BERT · FLAN-T5**
 
