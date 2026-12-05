@@ -8,6 +8,7 @@
 
 <br>
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-newking9088.github.io-1f2328?style=flat&logo=githubpages&logoColor=white)](https://newking9088.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-nawarajpaudel-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nawarajpaudel)
 [![Email](https://img.shields.io/badge/Email-newking9088%40gmail.com-555?style=flat&logo=gmail&logoColor=white)](mailto:newking9088@gmail.com)
 [![Publications](https://img.shields.io/badge/Publications-Physical_Review_Materials-2f6f9f?style=flat)](https://doi.org/10.1103/PhysRevMaterials.8.084801)
