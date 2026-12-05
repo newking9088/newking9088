@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Nawaraj Paudel, PhD. Senior Principal AI/ML Engineer.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4493f8"/><stop offset="1" stop-color="#ab7df8"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1117" stop-opacity="1"/><stop offset="0.35" stop-color="#0d1117" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="r"><rect width="1280" height="300" rx="16"/></clipPath>
+    <style>
+      .name { font: 600 46px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #f0f6fc; letter-spacing: -0.5px; }
+      .role { font: 500 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .tag { font: 400 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #9198a1; }
+      .lbl { font: 500 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #9198a1; letter-spacing: 0.4px; }
+      .edge { stroke: #4493f8; stroke-width: 1.6; stroke-dasharray: 5 6; opacity: 0.75;
+               animation: flow 1.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -22; } }
+      @media (prefers-reduced-motion: reduce) { .edge { animation: none; } }
+    </style>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="1280" height="300" fill="url(#bg)"/>
+    <line x1="700" y1="0" x2="700" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="740" y1="0" x2="740" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="780" y1="0" x2="780" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="820" y1="0" x2="820" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="860" y1="0" x2="860" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="900" y1="0" x2="900" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="940" y1="0" x2="940" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="980" y1="0" x2="980" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="1020" y1="0" x2="1020" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="1060" y1="0" x2="1060" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="1100" y1="0" x2="1100" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="1140" y1="0" x2="1140" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="1180" y1="0" x2="1180" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="1220" y1="0" x2="1220" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="1260" y1="0" x2="1260" y2="300" stroke="#1c222b" stroke-width="1"/>
+<line x1="700" y1="20" x2="1280" y2="20" stroke="#1c222b" stroke-width="1"/>
+<line x1="700" y1="60" x2="1280" y2="60" stroke="#1c222b" stroke-width="1"/>
+<line x1="700" y1="100" x2="1280" y2="100" stroke="#1c222b" stroke-width="1"/>
+<line x1="700" y1="140" x2="1280" y2="140" stroke="#1c222b" stroke-width="1"/>
+<line x1="700" y1="180" x2="1280" y2="180" stroke="#1c222b" stroke-width="1"/>
+<line x1="700" y1="220" x2="1280" y2="220" stroke="#1c222b" stroke-width="1"/>
+<line x1="700" y1="260" x2="1280" y2="260" stroke="#1c222b" stroke-width="1"/>
+    <rect x="700" y="0" width="580" height="300" fill="url(#fade)"/>
+    <line x1="790" y1="85" x2="960" y2="150" class="edge"/>
+<line x1="790" y1="150" x2="960" y2="150" class="edge"/>
+<line x1="790" y1="215" x2="960" y2="150" class="edge"/>
+<line x1="930" y1="245" x2="960" y2="150" class="edge"/>
+<line x1="960" y1="150" x2="1080" y2="150" class="edge"/>
+<line x1="1080" y1="150" x2="1190" y2="150" class="edge"/>
+    <circle cx="790" cy="85" r="8" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><text x="790" y="63" text-anchor="middle" class="lbl">record</text><circle cx="790" cy="150" r="8" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><text x="790" y="128" text-anchor="middle" class="lbl">usage</text><circle cx="790" cy="215" r="8" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><text x="790" y="193" text-anchor="middle" class="lbl">market</text><circle cx="930" cy="245" r="8" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><text x="930" y="273" text-anchor="middle" class="lbl">knowledge</text><circle cx="960" cy="150" r="12" fill="#0d1117" stroke="#4493f8" stroke-width="2"/><text x="960" y="128" text-anchor="middle" class="lbl">pipeline</text><circle cx="1080" cy="150" r="12" fill="#0d1117" stroke="#4493f8" stroke-width="2"/><text x="1080" y="128" text-anchor="middle" class="lbl">published</text><circle cx="1190" cy="150" r="12" fill="#0d1117" stroke="#4493f8" stroke-width="2"/><text x="1190" y="128" text-anchor="middle" class="lbl">app</text>
+    <rect x="0" y="296" width="1280" height="4" fill="url(#bar)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="299" rx="16" fill="none" stroke="#30363d"/>
+  <text x="64" y="118" class="name">Nawaraj Paudel, PhD</text>
+  <text x="64" y="162" class="role">Senior Principal AI/ML Engineer</text>
+  <text x="64" y="200" class="tag">Architecture for AI decision systems: governed data,</text>
+  <text x="64" y="226" class="tag">grounded models and production delivery.</text>
+</svg>
