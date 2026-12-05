@@ -1,209 +1,101 @@
-<div align="center">
+# Nawaraj Paudel, PhD
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img src="./assets/header-light.svg" alt="Nawaraj Paudel, PhD. Senior Principal AI/ML Engineer." width="100%">
-</picture>
+### AI Software & Systems Architect · Agentic AI Platforms · AI/ML Technical Leader
 
-<br>
+I design AI systems that hold up in production: LLM tool-calling and Model Context Protocol (MCP) agents, multi-agent orchestration, and the governed data foundations they depend on. Today I'm a **Sr. Principal AI/ML Engineer at Northrop Grumman**, taking AI decision-support platforms from prototype to production for thousands of users. Before that I led a 15-person AI team at **PwC** serving four S&P 500 financial institutions. PhD in Physics, Florida State University. U.S. Citizen.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-newking9088.github.io-1f2328?style=flat&logo=githubpages&logoColor=white)](https://newking9088.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-nawarajpaudel-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nawarajpaudel)
 [![Email](https://img.shields.io/badge/Email-newking9088%40gmail.com-555?style=flat&logo=gmail&logoColor=white)](mailto:newking9088@gmail.com)
 [![Publications](https://img.shields.io/badge/Publications-Physical_Review_Materials-2f6f9f?style=flat)](https://doi.org/10.1103/PhysRevMaterials.8.084801)
 
-</div>
+---
 
-<br>
-
-I am responsible for the architecture of AI decision-support systems that
-engineers rely on to make design choices: the data underneath them, the rules
-and models that produce an answer, the controls on who can change those rules,
-and the delivery path to production. I am a Senior Principal AI/ML Engineer at
-Northrop Grumman. Before that I led a 15-person AI team at PwC that delivered
-for four S&P 500 financial institutions. U.S. citizen.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg">
-  <img src="./assets/metrics-light.svg" alt="Led a 15-person AI team at PwC; served four S&P 500 financial institutions; systems used by thousands; PhD in Physics, Florida State University." width="100%">
-</picture>
-
-## Positions I hold as an architect
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**Data before models**
-
-Most enterprise AI failures are data failures that show up in the model. I
-make data correct and traceable first, and keep missing data missing: a blank
-field is not a "no", and a value is never borrowed from a similar record.
-
-</td>
-<td width="50%" valign="top">
-
-**Models explain, code decides**
-
-A model is chosen by evaluation on the task it will do. It plans and explains;
-ordinary code queries governed data and owns every recorded decision. A model
-never writes a classification.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**Rules get the controls code gets**
-
-A named author, an independent approver, impact analysis before approval, and
-an audit trail that cannot be edited.
-
-</td>
-<td width="50%" valign="top">
-
-**Built to outlast the first use case**
-
-Clear contracts between components, one home for each concern, and templates
-that let other teams deliver the same way.
-
-</td>
-</tr>
-</table>
-
-## How I design a governed decision system
-
-The systems I build answer one question for engineers: which option should I
-use, and why. Source records are usually incomplete and sometimes wrong, the
-supporting evidence sits in other systems, and every answer has to trace back
-to that evidence.
+## 🧭 How I build AI systems
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#ffffff", "primaryBorderColor": "#0969da", "primaryTextColor": "#1f2328", "lineColor": "#8c959f", "clusterBkg": "#f6f8fa", "clusterBorder": "#d0d7de", "edgeLabelBackground": "#ffffff"}}}%%
 flowchart LR
-    subgraph Sources
-        REC[System of record]
-        EV1[Usage evidence]
-        EV2[Market evidence]
-    end
-    KB[(Verified knowledge base<br/>primary sources,<br/>expert reviewed)]
-    PIPE[Pipelines<br/>clean, join, classify]
-    PUB[(Validated, versioned<br/>published data)]
-    APP[Read-only application<br/>search, review, assistant]
-    LOG[(Rule event log<br/>maker/checker)]
-
-    REC --> PIPE
-    EV1 --> PIPE
-    EV2 --> PIPE
-    KB --> PIPE
-    PIPE --> PUB --> APP
-    APP -- promoted rule --> LOG --> PIPE
+    A[Messy enterprise data] --> B[Governed, validated data products]
+    B --> C[Agents and tools<br/>LLM tool-calling · MCP]
+    C --> D[Evaluation before rollout<br/>open-weight vs. closed models]
+    D --> E[Human-in-the-loop checkpoints]
+    E --> F[GitOps delivery<br/>Kubernetes · OpenShift]
+    F -->|feedback and monitoring| B
 ```
 
-| Layer | Design |
+- **Data first.** Most AI failures are data failures. I make data dependable before building on it.
+- **Measure before shipping.** Models are compared side by side on the task, not chosen by reputation.
+- **People stay in control.** Agents propose; reviewers approve where decisions carry risk.
+- **Standards that scale.** Reusable delivery templates and architecture reviews let many teams ship the same way.
+
+---
+
+## 🚀 Featured work
+
+### 🛡️ [Agentic Risk & Control Assessment Platform](https://github.com/newking9088/risk_control_assessment_agentic_solution) · [Infrastructure as code](https://github.com/newking9088/risk_control_assessment_agentic_solution_iac)
+**Problem:** Risk and control assessments in financial services are spreadsheet-driven, slow and inconsistent between analysts.
+**Built:** A reference implementation of an AI-assisted assessment platform: a guided seven-step workflow (identify risks, rate inherent risk, evaluate controls, rate residual risk, export the register) with LLM assistance streamed throughout, semantic matching of risks to a controls library (pgvector, FAISS), and role-based access. Its companion repository provisions the Azure platform with Terraform across dev, QA, stage and prod, with OIDC-federated GitHub Actions plan/apply pipelines.
+
+```mermaid
+flowchart LR
+    U[Analyst] --> FE[React wizard]
+    FE --> API[FastAPI<br/>streaming LLM assist]
+    API --> V[(PostgreSQL + pgvector<br/>taxonomy · controls)]
+    API --> LLM[OpenAI-compatible model]
+    FE --> AU[Auth service<br/>roles]
+    IAC[Terraform · 4 environments<br/>OIDC GitHub Actions] -.provisions.-> API
+```
+
+**Stack:** React 18, FastAPI, PostgreSQL 16 + pgvector, Redis, Terraform on Azure. Built with sample data only.
+
+### 🦷 [Dental Insurance Verification AI Agent](https://github.com/newking9088/dental_office_ai_agent)
+**Problem:** Front-desk staff spend minutes per call verifying insurance eligibility, and eligibility errors drive claim denials.
+**Built:** An autonomous voice agent that holds the verification call, transcribes it and extracts the benefits data, combining Gemini language models with speech-to-text and text-to-speech. Led a five-person team.
+**Result:** Cut verification time by 10 minutes per transaction. · [Write-up](https://nycdatascience.com/blog/student-works/the-smart-solution-to-health-insurance-verification-ai-powered-intelligence/)
+
+### 🏗️ [Retail Analytics Medallion Pipeline on Databricks](https://github.com/newking9088/retail-medallion-pipeline-databricks)
+**Problem:** Analysts need trusted, query-ready tables from raw transactional data.
+**Built:** A Bronze → Silver → Gold pipeline with Delta Lake, Unity Catalog and streaming tables, 17 data-quality expectations and change-data capture.
+
+```mermaid
+flowchart LR
+    S[(8 source tables)] --> B[Bronze<br/>append-only streaming<br/>audit columns]
+    B --> SV[Silver<br/>17 data-quality rules<br/>SCD Type 1 CDC]
+    SV --> G[Gold<br/>revenue · customer · product marts]
+```
+
+**Result:** Processes 43+ million records as one orchestrated, multi-task job.
+
+### 🧠 [LLM Fine-Tuning, RAG and Evaluation Framework](https://github.com/newking9088/gpt_llama_rag_fine_tuning_classification)
+Fine-tuning Llama-3 8B, BERT and FLAN-T5, knowledge distillation, a RAG chatbot over a vector database, and evaluation methods for generative output. The groundwork for choosing models on evidence.
+
+### 🔋 [Battery Intelligence and Analysis Automation](https://github.com/newking9088/Battery-Intelligence-and-Automation)
+Automated battery-test analysis on AWS (Redshift, QuickSight, Grafana), cutting weekly analysis from 40 hours to 2 and saving $85K a year; early-failure detection within the first 100 cycles reduced testing costs by $500K a year. Shared in redacted form.
+
+### 🏠 [Real Estate Valuation and Recommendation Pipeline](https://github.com/newking9088/real_estate_cost_estimation_and_property_recommendation) · 🛍️ [Sentiment-Enhanced Product Recommendations](https://github.com/newking9088/product_recommendation_nlp_roberta_vader)
+End-to-end ML pipelines: an ensemble property-valuation model with a nearest-neighbor recommender, and a RoBERTa vs. VADER sentiment comparison that improved recommendation accuracy by 17% over rating-based ranking.
+
+---
+
+## 🧰 Toolbox
+
+| Area | Tools |
 |---|---|
-| **Cleaning** | A copy of the source data is cleaned against a knowledge base built only from primary sources and reviewed by subject-matter experts. The system of record is never written. A repair with one reading is applied and counted; one that needs judgment goes to a data steward with the evidence. |
-| **Publication** | Evidence from other systems joins at the final build, the decision rules run, and one validated data product is published per domain. A failed build publishes nothing. |
-| **Serving** | The application only reads a snapshot pinned to one data version, published atomically after validation. An invalid or oversized candidate is rejected, never sampled, and the last good snapshot stays in service. |
-| **Rules** | One rule engine on versioned decision tables runs in both the pipeline and the application, so what a user sees is what the data holds. |
-| **Governance** | A rule change carries impact analysis and must pass golden cases before submission. A different person approves it, and promotion appends to an event log both sides read. |
-| **Assistant** | An open-weight model hosted in-house turns a question into a query and explains the result; code runs the query against governed fields. At capacity it says so rather than degrading every answer. |
-| **Extension** | New domains plug in as modules with their own vocabulary and rules. Shared code never branches on a domain name. |
-| **Delivery** | GitOps to Kubernetes. Images are built once and deployed by digest, one registry file drives every CI path, and production has a single promotion workflow. |
+| **Agentic & generative AI** | LLM tool-calling, MCP, multi-agent orchestration, LangGraph, LangChain, OpenAI SDK, LiteLLM, RAG, Azure OpenAI, Ollama, Gemini |
+| **Platforms & delivery** | Kubernetes, OpenShift, Helm, ArgoCD, GitOps, GitHub Actions, Terraform, Docker, AWS, Azure |
+| **Software** | Python, TypeScript, React, FastAPI, REST, GraphQL, SQL |
+| **Data** | Databricks, PySpark, Delta Lake, Unity Catalog, PostgreSQL, pgvector, Redis, Snowflake, Redshift |
+| **Machine learning** | PyTorch, TensorFlow, scikit-learn, AutoGluon, MLflow, MLOps, NLP, computer vision, time series |
 
-<details>
-<summary><b>Decisions that shape it</b></summary>
-<br>
+---
 
-| Decision | Reason |
-|---|---|
-| Decisions are computed in the pipeline and stored with the data | Queries stay fast, and the screen shows exactly what the data holds |
-| One rule engine shared by pipeline and application | A result cannot differ between the two |
-| Promoted rules live in an append-only event log | The audit trail exists by construction, with no write conflicts |
-| Reads pinned to a data version; candidate, validate, publish | No half-published or mixed state is ever served |
-| The model never runs a query or writes a decision | Answers stay grounded in governed data and every decision has an owner |
+## 🔬 Research
 
-</details>
+- **First author:** "Influence of Nb alloying on Nb recrystallization and the upper critical field of Nb₃Sn," *Physical Review Materials* 8, 084801 (2024). [Paper](https://doi.org/10.1103/PhysRevMaterials.8.084801)
+- **Co-author:** "Ta, Ti and Hf effects on Nb₃Sn high-field performance," *Superconductor Science and Technology* 32, 124003 (2019). [arXiv](https://arxiv.org/abs/1908.07548)
+- Led a deep-learning computer-vision initiative on electron microscope images at the National High Magnetic Field Laboratory, funded by the U.S. Department of Energy.
 
-## From request to workable solution
+---
 
-Before any build I ask who the solution is for, what it will and will not do,
-what we can deliver, and how it will be adopted and justified, so AI goes
-where it earns its place and no tool is built and forgotten.
-[Read the case study](https://newking9088.github.io/work/request-to-workable-solution/)
-or the [flagship design](https://newking9088.github.io/work/governed-decision-system/).
+## 🤝 Let's talk
 
-## Selected work
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-#### [Retail medallion pipeline](https://github.com/newking9088/retail-medallion-pipeline-databricks)
-Bronze, silver and gold layers on Delta Lake and Unity Catalog with streaming
-tables, 17 data-quality expectations and change-data capture.
-
-**43M+ records** in one orchestrated job
-
-</td>
-<td width="50%" valign="top">
-
-#### [Battery test analytics](https://github.com/newking9088/Battery-Intelligence-and-Automation)
-Automated analysis on AWS, with early-failure detection inside the first 100
-cycles. Shared in redacted form.
-
-**40 h to 2 h** weekly analysis · **$85K** and **$500K** a year saved
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### [Insurance verification voice agent](https://github.com/newking9088/dental_office_ai_agent)
-Led a team of five building an agent that places the eligibility call,
-transcribes it and extracts the benefits.
-([write-up](https://nycdatascience.com/blog/student-works/the-smart-solution-to-health-insurance-verification-ai-powered-intelligence/))
-
-**10 minutes** saved per verification
-
-</td>
-<td width="50%" valign="top">
-
-#### [LLM fine-tuning, retrieval and evaluation](https://github.com/newking9088/gpt_llama_rag_fine_tuning_classification)
-Fine-tuning, knowledge distillation, retrieval over a vector store, and
-evaluation of generated output.
-
-**Llama-3 8B · BERT · FLAN-T5**
-
-</td>
-</tr>
-</table>
-
-Also: [property valuation and recommendation](https://github.com/newking9088/real_estate_cost_estimation_and_property_recommendation)
-and [sentiment-aware product recommendation](https://github.com/newking9088/product_recommendation_nlp_roberta_vader)
-(17% more accurate than rating-based ranking).
-
-## Research
-
-PhD in Physics, Florida State University. Deep-learning computer vision on
-electron microscope images at the National High Magnetic Field Laboratory,
-funded by the U.S. Department of Energy.
-
-- **First author.** "Influence of Nb alloying on Nb recrystallization and the
-  upper critical field of Nb₃Sn," *Physical Review Materials* 8, 084801
-  (2024). [Paper](https://doi.org/10.1103/PhysRevMaterials.8.084801)
-- **Co-author.** "Ta, Ti and Hf effects on Nb₃Sn high-field performance,"
-  *Superconductor Science and Technology* 32, 124003 (2019).
-  [arXiv](https://arxiv.org/abs/1908.07548)
-
-## Working range
-
-<table>
-<tr><td><b>AI systems</b></td><td><img src="https://img.shields.io/badge/LLM_tool_calling-24292f?style=flat-square" alt="LLM tool calling"> <img src="https://img.shields.io/badge/MCP-24292f?style=flat-square" alt="MCP"> <img src="https://img.shields.io/badge/LangGraph-24292f?style=flat-square&logo=langchain&logoColor=white" alt="LangGraph"> <img src="https://img.shields.io/badge/RAG-24292f?style=flat-square" alt="RAG"> <img src="https://img.shields.io/badge/Model_evaluation-24292f?style=flat-square" alt="Model evaluation"> <img src="https://img.shields.io/badge/vLLM-24292f?style=flat-square" alt="vLLM"></td></tr>
-<tr><td><b>Data</b></td><td><img src="https://img.shields.io/badge/Databricks-24292f?style=flat-square&logo=databricks&logoColor=white" alt="Databricks"> <img src="https://img.shields.io/badge/Spark-24292f?style=flat-square&logo=apachespark&logoColor=white" alt="Spark"> <img src="https://img.shields.io/badge/Delta_Lake-24292f?style=flat-square&logo=delta&logoColor=white" alt="Delta Lake"> <img src="https://img.shields.io/badge/Snowflake-24292f?style=flat-square&logo=snowflake&logoColor=white" alt="Snowflake"> <img src="https://img.shields.io/badge/PostgreSQL-24292f?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"> <img src="https://img.shields.io/badge/Redis-24292f?style=flat-square&logo=redis&logoColor=white" alt="Redis"></td></tr>
-<tr><td><b>Delivery</b></td><td><img src="https://img.shields.io/badge/Kubernetes-24292f?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes"> <img src="https://img.shields.io/badge/OpenShift-24292f?style=flat-square&logo=redhatopenshift&logoColor=white" alt="OpenShift"> <img src="https://img.shields.io/badge/Helm-24292f?style=flat-square&logo=helm&logoColor=white" alt="Helm"> <img src="https://img.shields.io/badge/Argo_CD-24292f?style=flat-square&logo=argo&logoColor=white" alt="Argo CD"> <img src="https://img.shields.io/badge/GitHub_Actions-24292f?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"> <img src="https://img.shields.io/badge/Terraform-24292f?style=flat-square&logo=terraform&logoColor=white" alt="Terraform"> <img src="https://img.shields.io/badge/AWS-24292f?style=flat-square" alt="AWS"> <img src="https://img.shields.io/badge/Azure-24292f?style=flat-square" alt="Azure"></td></tr>
-<tr><td><b>Software</b></td><td><img src="https://img.shields.io/badge/Python-24292f?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/TypeScript-24292f?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"> <img src="https://img.shields.io/badge/React-24292f?style=flat-square&logo=react&logoColor=white" alt="React"> <img src="https://img.shields.io/badge/FastAPI-24292f?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"> <img src="https://img.shields.io/badge/SQL-24292f?style=flat-square" alt="SQL"></td></tr>
-<tr><td><b>ML</b></td><td><img src="https://img.shields.io/badge/PyTorch-24292f?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"> <img src="https://img.shields.io/badge/TensorFlow-24292f?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow"> <img src="https://img.shields.io/badge/scikit--learn-24292f?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn"> <img src="https://img.shields.io/badge/MLflow-24292f?style=flat-square&logo=mlflow&logoColor=white" alt="MLflow"></td></tr>
-</table>
+Open to conversations about **AI architecture, agentic systems and technical leadership roles**. The fastest way to reach me is [LinkedIn](https://www.linkedin.com/in/nawarajpaudel) or [email](mailto:newking9088@gmail.com).
