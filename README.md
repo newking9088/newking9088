@@ -127,6 +127,14 @@ flowchart LR
 
 </details>
 
+## From request to workable solution
+
+Before any build I ask who the solution is for, what it will and will not do,
+what we can deliver, and how it will be adopted and justified, so AI goes
+where it earns its place and no tool is built and forgotten.
+[Read the case study](https://newking9088.github.io/work/request-to-workable-solution/)
+or the [flagship design](https://newking9088.github.io/work/governed-decision-system/).
+
 ## Selected work
 
 <table>
