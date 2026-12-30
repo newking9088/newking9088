@@ -21,14 +21,59 @@ I am responsible for the architecture of AI decision-support systems that
 engineers rely on to make design choices: the data underneath them, the rules
 and models that produce an answer, the controls on who can change those rules,
 and the delivery path to production. I am a Senior Principal AI/ML Engineer at
-Northrop Grumman. Before that I led a 15-person AI team at PwC that delivered
+Northrop Grumman, where the systems I lead serve about 1,000 users. The first
+phase went from prototype to production in six months, with an estimated $5M+ a
+year in cost savings. Before that I led a 15-person AI team at PwC that delivered
 for four S&P 500 financial institutions. U.S. citizen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg">
-  <img src="./assets/metrics-light.svg" alt="Led a 15-person AI team at PwC; served four S&P 500 financial institutions; systems used by thousands; PhD in Physics, Florida State University." width="100%">
+  <img src="./assets/metrics-light.svg" alt="Led a 15-person AI team at PwC; served four S&P 500 financial institutions; systems used by about 1,000 users; PhD in Physics, Florida State University." width="100%">
 </picture>
+
+## How I lead a program
+
+Before any build, I put four questions to executives and to the people who will
+use the work, and each answer is written down.
+
+| Question | What it fixes |
+|---|---|
+| What decision are we changing, and for whom? | A problem statement and a list of non-goals |
+| Who uses it, and what gets in their way today? | What the first release must do, and what is parked |
+| What can we commit to with this data, these people, and this time? | A first release with clear edges and named dependencies |
+| How will we know it is worth keeping? | An owner, a measure, and a stop rule |
+
+Some requests need a rule, a report, or a process change instead of a model, and
+I say so. If the data is not owned, current, or traceable, we fix it first.
+[How I lead an AI program](https://newking9088.github.io/work/request-to-workable-solution/)
+
+## How I work with teams
+
+- The people who understand the data and the people who own the decision often
+  see AI differently. Shared definitions, recorded decisions, and clear
+  approvers let them move together.
+- My architecture, delivery templates, and reviews are used by 10+ teams across
+  5+ programs, and I mentor engineers.
+- I start with one or two domains where the pain is already felt. Demand decides
+  what comes next.
+
+## Decisions you can check
+
+These come from [email-triage-agent](https://github.com/newking9088/email-triage-agent),
+a personal project that started from LangChain's LangGraph course. I extended it
+with production concerns in mind. All its email is fictional.
+
+| Decision | Instead of | Evidence and limit |
+|---|---|---|
+| [A fixed workflow](https://github.com/newking9088/email-triage-agent/blob/main/docs/decisions/0001-workflow-not-autonomous-agent.md) | An agent that chooses its own tools | An email can change a draft's wording, but not which actions exist |
+| [A separate guard that screens each email](https://github.com/newking9088/email-triage-agent/blob/main/docs/decisions/0005-separate-guard.md) | Better prompts alone | Risky email held for review went from 61% to 100% on emails written for the project; new attacks can still pass |
+| [A judge that checks each claim](https://github.com/newking9088/email-triage-agent/blob/main/docs/decisions/0013-claim-by-claim-judge.md) | One verdict per reply | Agreement rose from 64% to 88% on the replies used for tuning; not yet validated |
+
+To see how I plan and ship, follow one change from
+[issue](https://github.com/newking9088/email-triage-agent/issues/27) to
+[pull request](https://github.com/newking9088/email-triage-agent/pull/28) to
+[release](https://github.com/newking9088/email-triage-agent/releases/tag/v0.1.2).
 
 ## Positions I hold as an architect
 
@@ -113,27 +158,15 @@ flowchart LR
 | **Extension** | New domains plug in as modules with their own vocabulary and rules. Shared code never branches on a domain name. |
 | **Delivery** | GitOps to Kubernetes. Images are built once and deployed by digest, one registry file drives every CI path, and production has a single promotion workflow. |
 
-<details>
-<summary><b>Decisions that shape it</b></summary>
-<br>
+### Decisions that shape it
 
-| Decision | Reason |
-|---|---|
-| Decisions are computed in the pipeline and stored with the data | Queries stay fast, and the screen shows exactly what the data holds |
-| One rule engine shared by pipeline and application | A result cannot differ between the two |
-| Promoted rules live in an append-only event log | The audit trail exists by construction, with no write conflicts |
-| Reads pinned to a data version; candidate, validate, publish | No half-published or mixed state is ever served |
-| The model never runs a query or writes a decision | Answers stay grounded in governed data and every decision has an owner |
-
-</details>
-
-## From request to workable solution
-
-Before any build I ask who the solution is for, what it will and will not do,
-what we can deliver, and how it will be adopted and justified, so AI goes
-where it earns its place and no tool is built and forgotten.
-[Read the case study](https://newking9088.github.io/work/request-to-workable-solution/)
-or the [flagship design](https://newking9088.github.io/work/governed-decision-system/).
+| Decision | Instead of | Reason |
+|---|---|---|
+| Compute decisions in the pipeline and store them with the data | Computing them at request time | Queries stay fast, and the screen shows exactly what the data holds |
+| One rule engine shared by pipeline and application | Two implementations kept in step by tests | A result cannot differ between the two |
+| Promoted rules live in an append-only event log | A mutable rules table | The audit trail exists by construction, with no write conflicts |
+| Reads pinned to a data version; candidate, validate, publish | Reading the latest table | No half-published or mixed state is ever served |
+| The model never runs a query or writes a decision | Letting the model write SQL | Answers stay grounded in governed data and every decision has an owner |
 
 ## Selected work
 
