@@ -61,8 +61,8 @@ I say so. If the data is not owned, current, or traceable, we fix it first.
 ## Decisions you can check
 
 These come from [email-triage-agent](https://github.com/newking9088/email-triage-agent),
-a personal project that started from LangChain's LangGraph course. I extended it
-with production concerns in mind. All its email is fictional.
+a personal project that classifies support email, drafts replies, and holds them
+for a person to approve. All its email is fictional.
 
 | Decision | Instead of | Evidence and limit |
 |---|---|---|
