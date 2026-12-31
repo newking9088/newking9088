@@ -170,6 +170,22 @@ flowchart LR
 
 ## Selected work
 
+#### [LineageOps](https://github.com/newking9088/LineageOps-Deep-Agent)
+An early warning for parts shortages on an assembly line. Code computes which
+operations a late part will block, and a model extracts claims from supplier
+messages. An agent investigates and proposes a recovery action, which is
+recorded only after a person with the right role approves it. The data sits
+behind separate MCP servers that check the person and the program on every
+call, and an audit log records each tool call and approval. In simulation,
+reading supplier messages gave about 9 more days of warning than planning data
+alone, at a 15% false-alert target. The
+[comparison](https://github.com/newking9088/LineageOps-Deep-Agent/blob/main/docs/comparison.md)
+includes the errors found along the way. It does not yet test whether the agent
+beats a simpler approach. A personal project on made-up data, with no employer
+data.
+
+**LangChain Deep Agents · MCP · Python**
+
 #### [Agentic risk and control assessment platform](https://github.com/newking9088/risk_control_assessment_agentic_solution) · [infrastructure](https://github.com/newking9088/risk_control_assessment_agentic_solution_iac)
 A fraud risk and control assessment platform for any industry; sample packs
 ship for banking, e-commerce and insurance. A guided seven-step workflow takes
