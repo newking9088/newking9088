@@ -41,7 +41,7 @@ publish the evidence and the limits.
 | **Decisions with leaders** | I brief executives on what to build, what to stop, and what each choice costs. |
 | **Design authority** | I lead technical design reviews, as I also did at PwC. |
 | **Delivery** | I took the first phase of a decision-support system from prototype to production in six months. |
-| **People** | I mentor engineers. Before this, I led a 15-person AI team at PwC. |
+| **People** | I mentor a principal data scientist. Before this, I led a 15-person AI team at PwC. |
 | **Scientific rigor** | I choose models by measuring them on the task, and I state the limits with the result. |
 
 ## How I lead a program
