@@ -17,20 +17,32 @@
 
 <br>
 
-I am responsible for the architecture of AI decision-support systems that
-engineers rely on to make design choices: the data underneath them, the rules
-and models that produce an answer, the controls on who can change those rules,
-and the delivery path to production. I am a Senior Principal AI/ML Engineer at
-Northrop Grumman, where the systems I lead serve about 1,000 users. The first
-phase went from prototype to production in six months, with an estimated $5M+ a
-year in cost savings. Before that I led a 15-person AI team at PwC that delivered
-for four S&P 500 financial institutions. U.S. citizen.
+I set the direction for AI systems that support consequential decisions. I am a
+Senior Principal AI/ML Engineer at Northrop Grumman, where the systems I lead
+serve about 1,000 users, with an estimated $5M+ a year in cost savings. Before
+that I led a 15-person AI team at PwC that delivered for four S&P 500 financial
+institutions. U.S. citizen.
+
+One rule runs through every project below: the model reads and explains, code
+decides, a person approves, and the result is measured. In my public work I
+publish the evidence and the limits.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg">
   <img src="./assets/metrics-light.svg" alt="Led a 15-person AI team at PwC; served four S&P 500 financial institutions; systems used by about 1,000 users; PhD in Physics, Florida State University." width="100%">
 </picture>
+
+## What I am responsible for
+
+| Area | What I do |
+|---|---|
+| **Direction** | I set AI architecture standards and the roadmap. More than 10 teams in more than 5 programs build on this work. |
+| **Decisions with leaders** | I brief executives on what to build, what to stop, and what each choice costs. |
+| **Design authority** | I lead technical design reviews, as I also did at PwC. |
+| **Delivery** | I took the first phase of a decision-support system from prototype to production in six months. |
+| **People** | I mentor engineers. Before this, I led a 15-person AI team at PwC. |
+| **Scientific rigor** | I choose models by measuring them on the task, and I state the limits with the result. |
 
 ## How I lead a program
 
@@ -45,34 +57,110 @@ use the work, and each answer is written down.
 | How will we know it is worth keeping? | An owner, a measure, and a stop rule |
 
 Some requests need a rule, a report, or a process change instead of a model, and
-I say so. If the data is not owned, current, or traceable, we fix it first.
-[How I lead an AI program](https://newking9088.github.io/work/request-to-workable-solution/)
+I say so. If the data is not owned, current, or traceable, we fix it first. I
+start with one or two domains where the pain is already felt, and demand decides
+what comes next. [How I lead an AI program](https://newking9088.github.io/work/request-to-workable-solution/)
 
-## How I work with teams
+## Agentic systems
 
-- The people who understand the data and the people who own the decision often
-  see AI differently. Shared definitions, recorded decisions, and clear
-  approvers let them move together.
-- My architecture, delivery templates, and reviews are used by 10+ teams across
-  5+ programs, and I mentor engineers.
-- I start with one or two domains where the pain is already felt. Demand decides
-  what comes next.
+Personal projects on made-up data, except the insurance agent, which a team
+built with an industry partner.
+
+#### 1. [Risk and control assessment platform](https://github.com/newking9088/risk_control_assessment_agentic_solution)
+
+It turns a business-process document into a rated risk register in seven
+reviewed steps. The model answers 96 questions in two passes and picks from
+fixed labels. Code looks up every rating, so the same labels always give the
+same rating. When the model and the evidence disagree, a person is asked to
+review. The database itself keeps each tenant's data apart, and tests check it.
+
+**Limit:** the quality of the model's suggestions is not measured yet, and
+changes are not yet written to the audit log.
+[Design and limits](https://github.com/newking9088/risk_control_assessment_agentic_solution/blob/main/docs/AI_DESIGN.md)
+
+**React · FastAPI · PostgreSQL row-level security**
+
+#### 2. [Its Azure infrastructure](https://github.com/newking9088/risk_control_assessment_agentic_solution_iac)
+
+One Terraform module serves four environments. Services are off by default,
+firewalls deny by default, and services are reached through private endpoints.
+Anyone can run every check without a cloud account.
+
+**Limit:** validated and tested, but never applied to a real subscription.
+
+**Terraform · Azure · Trivy**
+
+#### 3. [LineageOps](https://github.com/newking9088/LineageOps-Deep-Agent)
+
+An early warning for parts shortages on an assembly line, and a test of whether
+an agent is worth its cost. In simulation, reading supplier messages gave about
+[9 more days of warning](https://github.com/newking9088/LineageOps-Deep-Agent/blob/main/docs/comparison.md) than planning data
+alone, at a 15% false-alert target. A second test compared ways of listing the
+coming line stops:
+
+| Approach | Coming stops found |
+|---|---|
+| Fixed extraction pass, one model step | **85%** |
+| Planning data, no model | 75% |
+| Redesigned agent, lookups moved into code | 68% |
+| One agent | 51% |
+| Planner with subagents | 38% |
+
+The [agents lost, and the repository says why](https://github.com/newking9088/LineageOps-Deep-Agent/blob/main/docs/agent-comparison.md).
+The data sits behind shared MCP servers that check the person and the program on
+every call, and an action is recorded only after a person approves it.
+
+**Limit:** invented data, one model, and 40 questions. The redesigned agent was
+tested on questions whose earlier results were already known. Not deployed.
+
+**LangChain Deep Agents · MCP · Python**
+
+#### 4. [Email triage](https://github.com/newking9088/email-triage-agent)
+
+It classifies support email, drafts replies, and holds them for a person to
+approve. I chose a fixed workflow over an agent, because an email is untrusted
+text and should not be able to pick an action. A separate guard raised the share
+of risky email held for a person from 61% to 100%. The design is recorded in 13
+decision records.
+
+**Limit:** the emails were written for this project, and new attacks can still
+pass.
+
+**LangGraph · FastAPI · Postgres**
+
+#### 5. [Insurance verification voice agent](https://github.com/newking9088/dental_office_ai_agent)
+
+I led a team of five on a prototype that holds an eligibility conversation by
+voice and records 17 coverage fields. Code holds the order of questions, and the
+model only reads the answers.
+([write-up](https://nycdatascience.com/blog/student-works/the-smart-solution-to-health-insurance-verification-ai-powered-intelligence/))
+
+**Limit:** it uses a local microphone, not a phone line, and its accuracy is not
+measured.
+
+**Gemini · Whisper · FAISS**
+
+## Machine learning and data
+
+| Project | What it shows | Result and limit |
+|---|---|---|
+| [Customer ranking](https://github.com/newking9088/marketing_campaign_customer_segmentation_classification) | Finding and correcting a flawed evaluation | On a random sample, 44% of subscribers are in the first 10% of calls, against 25% for a simple rule. On the latest calls the simple rule wins, so I would not deploy the model |
+| [Battery test analytics](https://github.com/newking9088/Battery-Intelligence-and-Automation) | Turning test data into savings | Weekly analysis fell from 40 hours to 2, saving $85K a year. Finding failures early saved $500K a year in testing. Shared in redacted form |
+| [Retail data pipeline](https://github.com/newking9088/retail-medallion-pipeline-databricks) | Data engineering with quality rules | More than 43 million records and 17 quality rules in one job. Public sample data |
+| [Language model experiments](https://github.com/newking9088/gpt_llama_rag_fine_tuning_classification) | Hands-on range | Fine-tuning, distillation, and retrieval notebooks with Llama-3, BERT, and FLAN-T5. Experiments, not production models |
 
 ## Decisions you can check
-
-These come from [email-triage-agent](https://github.com/newking9088/email-triage-agent),
-a personal project that classifies support email, drafts replies, and holds them
-for a person to approve. All its email is fictional.
 
 | Decision | Instead of | Evidence and limit |
 |---|---|---|
 | [A fixed workflow](https://github.com/newking9088/email-triage-agent/blob/main/docs/decisions/0001-workflow-not-autonomous-agent.md) | An agent that chooses its own tools | An email can change a draft's wording, but not which actions exist |
 | [A separate guard that screens each email](https://github.com/newking9088/email-triage-agent/blob/main/docs/decisions/0005-separate-guard.md) | Better prompts alone | Risky email held for review went from 61% to 100% on emails written for the project; new attacks can still pass |
 | [A judge that checks each claim](https://github.com/newking9088/email-triage-agent/blob/main/docs/decisions/0013-claim-by-claim-judge.md) | One verdict per reply | Agreement rose from 64% to 88% on the replies used for tuning; not yet validated |
+| [Shared MCP servers](https://github.com/newking9088/LineageOps-Deep-Agent/blob/main/docs/decisions/0002-shared-mcp-servers.md) | Tools built into one agent | Another agent can use the same data under the same access checks; tested on one computer only |
+| [Fixed lookups in code](https://github.com/newking9088/LineageOps-Deep-Agent/blob/main/docs/decisions/0006-gather-in-code.md) | Subagents that decide what to look up | Runs with no answer fell from 16 and 27 to 2 of 80; planning data alone still found more stops |
 
 To see how I plan and ship, follow one change from
-[issue](https://github.com/newking9088/email-triage-agent/issues/27) to
-[pull request](https://github.com/newking9088/email-triage-agent/pull/28) to
+[issue](https://github.com/newking9088/email-triage-agent/issues/27) to [pull request](https://github.com/newking9088/email-triage-agent/pull/28) to
 [release](https://github.com/newking9088/email-triage-agent/releases/tag/v0.1.2).
 
 ## Positions I hold as an architect
@@ -147,16 +235,7 @@ flowchart LR
     APP -- promoted rule --> LOG --> PIPE
 ```
 
-| Layer | Design |
-|---|---|
-| **Cleaning** | A copy of the source data is cleaned against a knowledge base built only from primary sources and reviewed by subject-matter experts. The system of record is never written. A repair with one reading is applied and counted; one that needs judgment goes to a data steward with the evidence. |
-| **Publication** | Evidence from other systems joins at the final build, the decision rules run, and one validated data product is published per domain. A failed build publishes nothing. |
-| **Serving** | The application only reads a snapshot pinned to one data version, published atomically after validation. An invalid or oversized candidate is rejected, never sampled, and the last good snapshot stays in service. |
-| **Rules** | One rule engine on versioned decision tables runs in both the pipeline and the application, so what a user sees is what the data holds. |
-| **Governance** | A rule change carries impact analysis and must pass golden cases before submission. A different person approves it, and promotion appends to an event log both sides read. |
-| **Assistant** | An open-weight model hosted in-house turns a question into a query and explains the result; code runs the query against governed fields. At capacity it says so rather than degrading every answer. |
-| **Extension** | New domains plug in as modules with their own vocabulary and rules. Shared code never branches on a domain name. |
-| **Delivery** | GitOps to Kubernetes. Images are built once and deployed by digest, one registry file drives every CI path, and production has a single promotion workflow. |
+The [case study](https://newking9088.github.io/work/governed-decision-system/) describes each layer and what happens when it fails.
 
 ### Decisions that shape it
 
@@ -168,92 +247,12 @@ flowchart LR
 | Reads pinned to a data version; candidate, validate, publish | Reading the latest table | No half-published or mixed state is ever served |
 | The model never runs a query or writes a decision | Letting the model write SQL | Answers stay grounded in governed data and every decision has an owner |
 
-## Selected work
-
-#### [LineageOps](https://github.com/newking9088/LineageOps-Deep-Agent)
-An early warning for parts shortages on an assembly line. Code computes which
-operations a late part will block, and a model extracts claims from supplier
-messages. An agent investigates and proposes a recovery action, which is
-recorded only after a person with the right role approves it. The data sits
-behind separate MCP servers that check the person and the program on every
-call, and an audit log records each tool call and approval. In simulation,
-reading supplier messages gave about 9 more days of warning than planning data
-alone, at a 15% false-alert target. The
-[comparison](https://github.com/newking9088/LineageOps-Deep-Agent/blob/main/docs/comparison.md)
-includes the errors found along the way. It does not yet test whether the agent
-beats a simpler approach. A personal project on made-up data, with no employer
-data.
-
-**LangChain Deep Agents · MCP · Python**
-
-#### [Agentic risk and control assessment platform](https://github.com/newking9088/risk_control_assessment_agentic_solution) · [infrastructure](https://github.com/newking9088/risk_control_assessment_agentic_solution_iac)
-A fraud risk and control assessment platform for any industry; sample packs
-ship for banking, e-commerce and insurance. A guided seven-step workflow takes
-a business-process document through a questionnaire, risk identification,
-inherent rating, control evaluation and residual rating to an exported
-register. The design stance: the LLM classifies and explains, deterministic
-matrices produce every rating, a flag sends model-versus-evidence conflicts
-to a person, and tenant isolation is enforced in Postgres row-level security.
-The repository documents the architecture, the AI design with its known
-limitations, and the decision records. Its companion repository provisions
-the Azure platform with Terraform across four environments, with
-OIDC-federated plan and apply pipelines. Built on synthetic data.
-
-**React · FastAPI · PostgreSQL with RLS · Terraform on Azure**
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-#### [Retail medallion pipeline](https://github.com/newking9088/retail-medallion-pipeline-databricks)
-Bronze, silver and gold layers on Delta Lake and Unity Catalog with streaming
-tables, 17 data-quality expectations and change-data capture.
-
-**43M+ records** in one orchestrated job
-
-</td>
-<td width="50%" valign="top">
-
-#### [Battery test analytics](https://github.com/newking9088/Battery-Intelligence-and-Automation)
-Automated analysis on AWS, with early-failure detection inside the first 100
-cycles. Shared in redacted form.
-
-**40 h to 2 h** weekly analysis · **$85K** and **$500K** a year saved
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### [Insurance verification voice agent](https://github.com/newking9088/dental_office_ai_agent)
-Led a team of five building an agent that places the eligibility call,
-transcribes it and extracts the benefits.
-([write-up](https://nycdatascience.com/blog/student-works/the-smart-solution-to-health-insurance-verification-ai-powered-intelligence/))
-
-**10 minutes** saved per verification
-
-</td>
-<td width="50%" valign="top">
-
-#### [LLM fine-tuning, retrieval and evaluation](https://github.com/newking9088/gpt_llama_rag_fine_tuning_classification)
-Fine-tuning, knowledge distillation, retrieval over a vector store, and
-evaluation of generated output.
-
-**Llama-3 8B · BERT · FLAN-T5**
-
-</td>
-</tr>
-</table>
-
-Also: [property valuation and recommendation](https://github.com/newking9088/real_estate_cost_estimation_and_property_recommendation)
-and [sentiment-aware product recommendation](https://github.com/newking9088/product_recommendation_nlp_roberta_vader)
-(17% more accurate than rating-based ranking).
-
 ## Research
 
 PhD in Physics, Florida State University. Deep-learning computer vision on
 electron microscope images at the National High Magnetic Field Laboratory,
-funded by the U.S. Department of Energy.
+funded by the U.S. Department of Energy. I also contributed to a research
+proposal at the laboratory that was funded.
 
 - **First author.** "Influence of Nb alloying on Nb recrystallization and the
   upper critical field of Nb₃Sn," *Physical Review Materials* 8, 084801
@@ -270,4 +269,5 @@ funded by the U.S. Department of Energy.
 <tr><td><b>Delivery</b></td><td><img src="https://img.shields.io/badge/Kubernetes-24292f?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes"> <img src="https://img.shields.io/badge/OpenShift-24292f?style=flat-square&logo=redhatopenshift&logoColor=white" alt="OpenShift"> <img src="https://img.shields.io/badge/Helm-24292f?style=flat-square&logo=helm&logoColor=white" alt="Helm"> <img src="https://img.shields.io/badge/Argo_CD-24292f?style=flat-square&logo=argo&logoColor=white" alt="Argo CD"> <img src="https://img.shields.io/badge/GitHub_Actions-24292f?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"> <img src="https://img.shields.io/badge/Terraform-24292f?style=flat-square&logo=terraform&logoColor=white" alt="Terraform"> <img src="https://img.shields.io/badge/AWS-24292f?style=flat-square" alt="AWS"> <img src="https://img.shields.io/badge/Azure-24292f?style=flat-square" alt="Azure"></td></tr>
 <tr><td><b>Software</b></td><td><img src="https://img.shields.io/badge/Python-24292f?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/TypeScript-24292f?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"> <img src="https://img.shields.io/badge/React-24292f?style=flat-square&logo=react&logoColor=white" alt="React"> <img src="https://img.shields.io/badge/FastAPI-24292f?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"> <img src="https://img.shields.io/badge/SQL-24292f?style=flat-square" alt="SQL"></td></tr>
 <tr><td><b>ML</b></td><td><img src="https://img.shields.io/badge/PyTorch-24292f?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"> <img src="https://img.shields.io/badge/TensorFlow-24292f?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow"> <img src="https://img.shields.io/badge/scikit--learn-24292f?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn"> <img src="https://img.shields.io/badge/MLflow-24292f?style=flat-square&logo=mlflow&logoColor=white" alt="MLflow"></td></tr>
+<tr><td><b>Measurement</b></td><td><img src="https://img.shields.io/badge/Experiment_design-24292f?style=flat-square" alt="Experiment design"> <img src="https://img.shields.io/badge/Held--out_tests-24292f?style=flat-square" alt="Held-out tests"> <img src="https://img.shields.io/badge/Confidence_intervals-24292f?style=flat-square" alt="Confidence intervals"> <img src="https://img.shields.io/badge/Baselines-24292f?style=flat-square" alt="Baselines"> <img src="https://img.shields.io/badge/Error_analysis-24292f?style=flat-square" alt="Error analysis"></td></tr>
 </table>
